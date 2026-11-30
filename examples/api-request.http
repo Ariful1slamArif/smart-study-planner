@@ -1,0 +1,19 @@
+### Create a study-plan suggestion
+POST http://127.0.0.1:8000/api/plan
+Content-Type: application/json
+
+{
+  "subject": "Data Structures",
+  "available_minutes": 90,
+  "deadline": "2026-12-07"
+}
+
+### Past-deadline error example
+POST http://127.0.0.1:8000/api/plan
+Content-Type: application/json
+
+{
+  "subject": "Calculus",
+  "available_minutes": 60,
+  "deadline": "2020-01-01"
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Study Planner</title>
+  <meta name="description" content="Create a simple, practical study-plan suggestion.">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Plan with intention</p>
+      <h1 id="page-title">Smart Study Planner</h1>
+      <p class="intro-copy">Turn a deadline into a focused, realistic study schedule.</p>
+      <div class="notice">
+        <strong>Suggestion only</strong>
+        <span>This plan is not a guarantee of results or learning outcomes.</span>
+      </div>
+    </section>
+
+    <section class="planner" aria-label="Study planner">
+      <form class="form" action="/plan" method="post">
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" type="text" maxlength="80" minlength="2" required
+            placeholder="e.g. Data Structures" value="{{ values.get('subject', '') if values else '' }}">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="available_minutes">Daily study time</label>
+            <div class="input-unit">
+              <input id="available_minutes" name="available_minutes" type="number" min="15" max="480" required
+                placeholder="90" value="{{ values.get('available_minutes', '') if values else '' }}">
+              <span>minutes</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="deadline">Deadline</label>
+            <input id="deadline" name="deadline" type="date" required
+              value="{{ values.get('deadline', '') if values else '' }}">
+          </div>
+        </div>
+
+        {% if error %}
+          <p class="error" role="alert">{{ error }}</p>
+        {% endif %}
+
+        <button type="submit">Create my plan</button>
+      </form>
+
+      {% if plan %}
+        <section class="results" aria-live="polite">
+          <div class="results-head">
+            <div>
+              <p class="result-label">Suggested plan</p>
+              <h2>{{ plan.subject }}</h2>
+            </div>
+            <div class="deadline-badge">
+              <strong>{{ plan.days_until_deadline }}</strong>
+              <span>{{ "day" if plan.days_until_deadline == 1 else "days" }} left</span>
+            </div>
+          </div>
+
+          <ol class="timeline">
+            {% for session in plan.sessions %}
+              <li>
+                <div class="timeline-marker">{{ loop.index }}</div>
+                <article>
+                  <div class="session-head">
+                    <h3>{{ session.focus }}</h3>
+                    <time>{{ session.day }}</time>
+                  </div>
+                  <p>{{ session.action }}</p>
+                  <span class="duration">{{ session.duration_minutes }} min</span>
+                </article>
+              </li>
+            {% endfor %}
+          </ol>
+
+          <p class="disclaimer">{{ plan.disclaimer }}</p>
+        </section>
+      {% else %}
+        <section class="empty-result">
+          <div class="empty-icon" aria-hidden="true">✓</div>
+          <p>Your suggested schedule will appear here.</p>
+        </section>
+      {% endif %}
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
