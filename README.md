@@ -4,6 +4,12 @@ A polished, mobile-friendly FastAPI portfolio project that turns a subject, avai
 
 > **Important:** Plans are suggestions only. They are not guarantees of results or learning outcomes.
 
+## Screenshots
+
+![Generated 10-day study plan](docs/screenshots/generated-plan.png)
+
+<img src="docs/screenshots/mobile.png" alt="Mobile layout" width="300">
+
 ## Features
 
 - Responsive browser interface for desktop and phones
@@ -61,7 +67,8 @@ smart-study-planner/
 Open **PowerShell** in VS Code and enter:
 
 ```powershell
-cd e:\test\smart-study-planner
+git clone https://github.com/Ariful1slamArif/smart-study-planner.git
+cd smart-study-planner
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -108,8 +115,18 @@ The VS Code REST examples are in `examples/api-request.http`. The browser interf
 
 - Subject: 2 to 80 characters
 - Available time: 15 to 480 minutes
-- Deadline: today or a future date
-- Invalid values return HTTP 422 or 400 with a clear message
+- Deadline: today or up to 90 days ahead
+- Invalid values return HTTP 422 or 400 with a clear JSON message from the API (the web form shows it inline)
+
+## How the plan is built
+
+The planner creates one session for every day from today to the deadline:
+
+- First ~40% of days: **Foundation** and **Deep work** (learn the material)
+- Next ~40%: **Practice** and **Mixed practice** (apply it)
+- Remaining days: **Revision** (fix weak areas)
+- Every 4th day is a lighter **Active recall** session (60% of your daily time) to space out repetition
+- The deadline day is a timed **Final rehearsal**
 
 ## Run tests
 
@@ -119,30 +136,6 @@ python -m pytest -v
 ```
 
 Tests cover homepage rendering, plan creation, past-deadline rejection, and available-time validation.
-
-## Portfolio screenshots
-
-Recommended captures:
-
-1. Desktop form before submission
-2. Generated plan for **Data Structures**
-3. Mobile layout in browser developer tools
-4. Swagger UI showing `/api/plan`
-5. Validation or error response
-
-In VS Code or the browser:
-
-- Open the app at http://127.0.0.1:8000
-- Set browser developer tools to a mobile viewport for the phone view
-- Use Windows `Win+Shift+S` to capture the screen
-- Save images in `docs/screenshots/`
-- Add image links near the top of this README after capture
-
-Example README image syntax:
-
-```markdown
-![Generated study plan](docs/screenshots/generated-plan.png)
-```
 
 ## Skills demonstrated
 
@@ -163,13 +156,11 @@ Free tiers and service limits can change. Before deployment, review Render's cur
 
 ### Publish steps before deployment
 
-1. Create the GitHub repository when explicitly confirmed.
-2. Push this project to the repository.
-3. Sign in to Render only after you choose to deploy.
-4. Choose **New > Blueprint** and connect the GitHub repository.
-5. Accept the service named `smart-study-planner`.
-6. Wait for the build and health startup.
-7. Open the generated `*.onrender.com` URL.
+1. Sign in to Render only after you choose to deploy.
+2. Choose **New > Blueprint** and connect the GitHub repository.
+3. Accept the service named `smart-study-planner`.
+4. Wait for the build and health startup.
+5. Open the generated `*.onrender.com` URL.
 
 No credentials or secrets are needed for this implementation.
 
