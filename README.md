@@ -1,5 +1,7 @@
 # Smart Study Planner
 
+![Tests](https://github.com/Ariful1slamArif/smart-study-planner/actions/workflows/tests.yml/badge.svg)
+
 A polished, mobile-friendly FastAPI portfolio project that turns a subject, available daily study time, and deadline into a clear suggested study schedule.
 
 > **Important:** Plans are suggestions only. They are not guarantees of results or learning outcomes.
