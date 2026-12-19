@@ -99,6 +99,17 @@ Stop the server with `Ctrl+C`. To start it later, activate `.venv` and run `run.
 .\run.ps1
 ```
 
+## Run with Docker
+
+Build the image and start a container:
+
+```powershell
+docker build -t smart-study-planner .
+docker run -p 8000:8000 smart-study-planner
+```
+
+Then open http://localhost:8000 and the API docs at http://localhost:8000/docs.
+
 ## API example
 
 PowerShell:
